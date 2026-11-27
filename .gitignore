@@ -1,0 +1,4 @@
+# Preview screenshots and generated drafts
+.preview/
+.DS_Store
+Thumbs.db

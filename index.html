@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="zh-CN" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EasiLoginer — 点一下，就上课。</title>
+  <meta name="description" content="EasiLoginer 是一个手动触发的希沃白板自动登录工具。四种登录方式、多档案、主密码加密，本地优先，不驻留后台。支持 Windows 10 / 11。">
+  <meta name="theme-color" content="#07100b">
+  <meta name="color-scheme" content="dark light">
+  <meta name="author" content="SurinChi">
+  <meta name="application-name" content="EasiLoginer">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="EasiLoginer">
+  <meta property="og:url" content="https://surinchi.github.io/EasiLoginer-Website/">
+  <meta property="og:title" content="EasiLoginer — 点一下，就上课。">
+  <meta property="og:description" content="替你在讲台电脑上启动希沃、填好账号密码、点下登录。手动触发，本地优先，没有遥测。">
+  <meta property="og:image" content="https://surinchi.github.io/EasiLoginer-Website/assets/img/og.png">
+  <meta property="og:image:alt" content="EasiLoginer：点一下，就上课。">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="EasiLoginer — 点一下，就上课。">
+  <meta name="twitter:description" content="替你在讲台电脑上启动希沃、填好账号密码、点下登录。手动触发，本地优先，没有遥测。">
+  <meta name="twitter:image" content="https://surinchi.github.io/EasiLoginer-Website/assets/img/og.png">
+  <meta name="twitter:image:alt" content="EasiLoginer：点一下，就上课。">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preload" href="assets/img/app-quick-login.png" as="image">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <noscript>
+    <style>
+      .method-tabs { display: none !important; }
+      .method-panel[hidden] { display: grid !important; margin-top: 14px; }
+    </style>
+  </noscript>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "EasiLoginer",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Windows 10, Windows 11",
+    "description": "手动触发的希沃白板自动登录工具，支持四种登录方式、多档案与主密码加密。",
+    "softwareVersion": "0.2.1",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" },
+    "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+    "author": { "@type": "Person", "name": "SurinChi", "url": "https://surinchi.github.io" }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 6.2A10.7 10.7 0 0 1 12 6c5 0 9 5 9 6a12 12 0 0 1-2.7 3.1M6.4 7.4A13.7 13.7 0 0 0 3 12c.6 1.1 4 6 9 6 1.6 0 3.1-.5 4.4-1.3M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.64-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02A9.6 9.6 0 0 1 12 6.8a9.6 9.6 0 0 1 2.5.34c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.4 3 7.9 7.5 9.5 4.5-1.6 7.5-5.1 7.5-9.5V6L12 3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+    <symbol id="i-windows" viewBox="0 0 24 24"><path d="M3 5.5 10 4.5v7H3v-6ZM11 4.3l10-1.4v8.6H11V4.3ZM3 12.5h7v7L3 18.5v-6ZM11 12.5h10V21l-10-1.4v-7.1Z"/></symbol>
+  </svg>
+
+  <div class="cursor-glow" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./" aria-label="EasiLoginer 首页">
+        <img class="brand-mark" src="assets/img/brand-mark.png" width="36" height="36" alt="">
+        <span class="brand-name">EasiLoginer</span>
+        <span class="brand-sub">官网</span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="主导航">
+        <a href="#features">功能</a>
+        <a href="#security">隐私</a>
+        <a href="#craft">细节</a>
+        <a href="#download">下载</a>
+        <a href="#faq">答疑</a>
+        <a class="nav-github" href="https://github.com/SurinChi/Easiloginer" target="_blank" rel="noopener">
+          <svg class="icon icon--fill" aria-hidden="true"><use href="#i-github"/></svg>
+          GitHub
+        </a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="icon-link" href="https://github.com/SurinChi/Easiloginer" target="_blank" rel="noopener" aria-label="打开 GitHub 仓库">
+          <svg class="icon icon--fill" aria-hidden="true"><use href="#i-github"/></svg>
+        </a>
+        <a class="btn btn-primary btn-sm header-download" href="#download">
+          下载
+          <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+        </a>
+        <button class="menu-toggle" type="button" aria-label="打开菜单" aria-controls="site-nav" aria-expanded="false">
+          <svg class="icon menu-icon" aria-hidden="true"><use href="#i-menu"/></svg>
+          <svg class="icon close-icon" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="hero-orb hero-orb--one" aria-hidden="true"></div>
+      <div class="hero-orb hero-orb--two" aria-hidden="true"></div>
+
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="status-dot"></span>希沃白板自动登录 · for Windows</p>
+          <h1>点一下，<br><span class="title-accent">就上课。</span></h1>
+          <p class="hero-lede">EasiLoginer 替你启动希沃白板、填好账号密码、点下登录。它不驻留后台，不监视进程，也不会把你的账号带到云端。</p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="#download">
+              下载 Windows 版
+              <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+            </a>
+            <a class="btn btn-ghost btn-lg" href="#how">
+              看看它怎么工作
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+          </div>
+
+          <div class="hero-meta">
+            <span><strong>v<span data-release-version>0.2.1</span></strong> 最新稳定版</span>
+            <span><strong>4</strong> 种登录方式</span>
+            <span><strong>0</strong> 后台常驻</span>
+          </div>
+
+          <p class="hero-platform">
+            <svg class="icon" aria-hidden="true"><use href="#i-windows"/></svg>
+            Windows 10 1809 / 11 · x64 · 免费开源
+          </p>
+        </div>
+
+        <div class="hero-visual">
+          <div class="visual-glow" aria-hidden="true"></div>
+          <div class="app-window">
+            <img src="assets/img/app-quick-login.png" width="1800" height="900" alt="EasiLoginer 快捷登录页，四张按科目排列的登录卡片" fetchpriority="high">
+          </div>
+
+          <div class="float-card float-card--subject">
+            <span class="float-icon float-icon--green"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+            <span><small>已选择</small><strong>高等数学</strong></span>
+          </div>
+
+          <div class="float-card float-card--secure">
+            <span class="float-icon"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg></span>
+            <span><small>档案状态</small><strong>已加密</strong></span>
+          </div>
+
+          <div class="float-card float-card--done">
+            <span class="float-icon float-icon--green"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+            <span><small>登录完成</small><strong>可以上课了</strong></span>
+          </div>
+
+          <p class="visual-caption">快捷登录页 · 每个科目一张卡片</p>
+        </div>
+      </div>
+
+      <a class="scroll-cue" href="#about" aria-label="继续向下浏览">
+        <span></span>
+      </a>
+    </section>
+
+    <section class="section manifesto" id="about">
+      <div class="container">
+        <p class="section-kicker reveal"><span>01</span> 起点</p>
+        <div class="manifesto-grid">
+          <h2 class="display-md reveal">把重复留给程序，<br>把时间留给课堂。</h2>
+          <div class="manifesto-copy">
+            <p class="lead reveal">每个教室都有一块大屏，也都有一个每次上课前要重复一遍的登录动作。打开希沃、输入账号、输入密码、等它转圈——这件事不该占用你的注意力。</p>
+            <p class="reveal">EasiLoginer 把这件事压缩成一次点击。它不替你决定什么时候登录，也不在后台盯着你；只有你按下按钮，它才开始工作。</p>
+            <ul class="principles reveal">
+              <li>
+                <svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg>
+                <span><strong>手动触发</strong>不驻留、不监控、没有定时任务</span>
+              </li>
+              <li>
+                <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
+                <span><strong>本地优先</strong>没有账号体系，也没有遥测</span>
+              </li>
+              <li>
+                <svg class="icon" aria-hidden="true"><use href="#i-stop"/></svg>
+                <span><strong>随时收手</strong>状态浮窗里可以立即终止</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <blockquote class="pull-quote reveal">
+          <p>“工具应该安静地待在讲台旁边，<br>需要时伸手就能够到。”</p>
+          <cite>EasiLoginer 的设计原则</cite>
+        </blockquote>
+      </div>
+    </section>
+
+    <section class="section quick-login" id="how">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker reveal"><span>02</span> 日常</p>
+            <h2 class="display-md reveal">把登录，<br>收进一张卡片。</h2>
+          </div>
+          <p class="section-head-note reveal">每个档案一张横向卡片，按科目名排序。有档案时，启动直接进入这一页。</p>
+        </div>
+
+        <div class="showcase">
+          <div class="showcase-copy">
+            <p class="lead reveal">给每个账号起一个熟悉的名字——高等数学、大学物理、线性代数。上课前点一下对应的卡片，确认，然后去准备你的课件。</p>
+            <p class="reveal">账号密码、登录方式、超时与重试，都跟着档案走；换一间教室，也不需要重新适应。</p>
+
+            <ol class="step-list">
+              <li class="reveal">
+                <span>01</span>
+                <div><strong>点选科目</strong><p>卡片按名称排序，一眼找到今天要用的账号。</p></div>
+              </li>
+              <li class="reveal">
+                <span>02</span>
+                <div><strong>确认本次登录</strong><p>运行前确认可配置时长与推迟次数，也可以直接关闭。</p></div>
+              </li>
+              <li class="reveal">
+                <span>03</span>
+                <div><strong>希沃自动打开并登录</strong><p>登录过程中可随时从状态浮窗终止。</p></div>
+              </li>
+            </ol>
+
+            <p class="inline-note reveal">需要在登录前改点什么？随时在确认框里推迟或取消。</p>
+          </div>
+
+          <figure class="showcase-media reveal">
+            <div class="media-frame">
+              <img src="assets/img/app-quick-login.png" width="1800" height="900" alt="EasiLoginer 快捷登录界面" loading="lazy">
+            </div>
+            <figcaption>快捷登录页 · 档案按科目名排列</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section methods" id="features">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker reveal"><span>03</span> 四种方式</p>
+            <h2 class="display-md reveal">希沃怎么变，<br>你都有 Plan B。</h2>
+          </div>
+          <p class="section-head-note reveal">自动定位是默认选项；当希沃更新、系统缩放变化，另外三种方式可以兜底。</p>
+        </div>
+
+        <div class="method-layout reveal">
+          <div class="method-tabs" role="tablist" aria-label="登录方式" aria-orientation="vertical">
+            <button class="method-tab is-active" id="tab-auto" role="tab" aria-selected="true" aria-controls="panel-auto" data-method="auto">
+              <span class="method-index">01</span>
+              <span class="method-tab-text">自动定位<small>默认 · 最稳</small></span>
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </button>
+            <button class="method-tab" id="tab-fixed" role="tab" aria-selected="false" aria-controls="panel-fixed" data-method="fixed" tabindex="-1">
+              <span class="method-index">02</span>
+              <span class="method-tab-text">固定位置<small>坐标兜底</small></span>
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </button>
+            <button class="method-tab" id="tab-image" role="tab" aria-selected="false" aria-controls="panel-image" data-method="image" tabindex="-1">
+              <span class="method-index">03</span>
+              <span class="method-tab-text">图像识别<small>模板匹配</small></span>
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </button>
+            <button class="method-tab" id="tab-token" role="tab" aria-selected="false" aria-controls="panel-token" data-method="token" tabindex="-1">
+              <span class="method-index">04</span>
+              <span class="method-tab-text">令牌投递<small>最快 · 需修补</small></span>
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </button>
+          </div>
+
+          <div class="method-panels">
+            <article class="method-panel is-active" id="panel-auto" role="tabpanel" aria-labelledby="tab-auto">
+              <div class="method-copy">
+                <span class="tag tag--green">默认推荐</span>
+                <h3>顺着控件，找到登录框</h3>
+                <p>按希沃窗口里的控件定位账号框、密码框和登录按钮，不依赖固定坐标，也不挑剔分辨率。这是绝大多数教室的首选。</p>
+                <ul class="tag-list"><li>控件树定位</li><li>自适应缩放</li><li>无需额外配置</li></ul>
+              </div>
+              <div class="method-stage" aria-hidden="true">
+                <div class="mock-window">
+                  <div class="mock-chrome"><span></span><span></span><span></span><em>希沃白板 5</em></div>
+                  <div class="mock-body">
+                    <p class="mock-heading">登录</p>
+                    <div class="mock-field"><span>账号</span><b>13800000001</b></div>
+                    <div class="mock-field"><span>密码</span><b>••••••••••</b></div>
+                    <div class="mock-submit">登 录</div>
+                    <div class="target-ring target-ring--account"></div>
+                    <div class="target-ring target-ring--password"></div>
+                    <div class="target-label">控件已锁定</div>
+                  </div>
+                </div>
+                <span class="stage-note">auto · 控件树</span>
+              </div>
+            </article>
+
+            <article class="method-panel" id="panel-fixed" role="tabpanel" aria-labelledby="tab-fixed" hidden>
+              <div class="method-copy">
+                <span class="tag">兜底方案</span>
+                <h3>用坐标，给旧界面留一条后路</h3>
+                <p>当希沃界面更新导致控件识别失效时，按屏幕坐标点击；坐标会随显示缩放一起换算，也可以手动校准。</p>
+                <ul class="tag-list"><li>坐标点击</li><li>缩放补偿</li><li>可手动校准</li></ul>
+              </div>
+              <div class="method-stage" aria-hidden="true">
+                <div class="mock-window">
+                  <div class="mock-chrome"><span></span><span></span><span></span><em>希沃白板 5</em></div>
+                  <div class="mock-body">
+                    <p class="mock-heading">登录</p>
+                    <div class="mock-field"><span>账号</span><b>13800000001</b></div>
+                    <div class="mock-field"><span>密码</span><b>••••••••••</b></div>
+                    <div class="mock-submit">登 录</div>
+                    <div class="crosshair"></div>
+                    <div class="coord-label">x 960 · y 540</div>
+                  </div>
+                </div>
+                <span class="stage-note">fixed · 坐标</span>
+              </div>
+            </article>
+
+            <article class="method-panel" id="panel-image" role="tabpanel" aria-labelledby="tab-image" hidden>
+              <div class="method-copy">
+                <span class="tag">特定环境</span>
+                <h3>把登录按钮认出来</h3>
+                <p>用模板匹配在截图里寻找登录按钮和输入框。适合界面固定、但控件树不可用的环境；仅支持两种显示分辨率。</p>
+                <ul class="tag-list"><li>模板匹配</li><li>1920×1080 / 3840×2160</li><li>兜底方案</li></ul>
+              </div>
+              <div class="method-stage" aria-hidden="true">
+                <div class="mock-window">
+                  <div class="mock-chrome"><span></span><span></span><span></span><em>希沃白板 5</em></div>
+                  <div class="mock-body">
+                    <p class="mock-heading">登录</p>
+                    <div class="mock-field"><span>账号</span><b>13800000001</b></div>
+                    <div class="mock-field"><span>密码</span><b>••••••••••</b></div>
+                    <div class="mock-submit">登 录</div>
+                    <div class="scan-frame"></div>
+                    <div class="scan-line"></div>
+                    <div class="scan-label">match 98.7%</div>
+                  </div>
+                </div>
+                <span class="stage-note">image · 模板</span>
+              </div>
+            </article>
+
+            <article class="method-panel" id="panel-token" role="tabpanel" aria-labelledby="tab-token" hidden>
+              <div class="method-copy">
+                <span class="tag">最快</span>
+                <h3>直接把登录令牌递进去</h3>
+                <p>修补希沃登录桥后，跳过模拟输入，把令牌交给白板。速度最快，但需要写入安装目录的权限；修补可随时撤销。</p>
+                <ul class="tag-list"><li>令牌投递</li><li>需 <code>patch --on</code></li><li>可撤销</li></ul>
+              </div>
+              <div class="method-stage" aria-hidden="true">
+                <div class="mock-window">
+                  <div class="mock-chrome"><span></span><span></span><span></span><em>希沃白板 5</em></div>
+                  <div class="mock-body">
+                    <p class="mock-heading">登录</p>
+                    <div class="mock-field"><span>账号</span><b>13800000001</b></div>
+                    <div class="mock-field"><span>密码</span><b>••••••••••</b></div>
+                    <div class="mock-submit">登 录</div>
+                    <div class="token-pill">login token</div>
+                    <div class="token-route"></div>
+                    <div class="token-label">bridge · patched</div>
+                  </div>
+                </div>
+                <span class="stage-note">token · 直投</span>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <p class="methods-note reveal">拿不准选哪个？保持<strong>自动定位</strong>。它适用于绝大多数教室。</p>
+      </div>
+    </section>
+
+    <section class="section security" id="security">
+      <div class="security-glow" aria-hidden="true"></div>
+      <div class="container">
+        <p class="section-kicker section-kicker--light reveal"><span>04</span> 隐私</p>
+        <div class="security-head">
+          <h2 class="display-md reveal">账号是你的。<br><span class="title-accent">我们不需要知道。</span></h2>
+          <p class="lead reveal">没有登录、没有云同步、没有用户画像。EasiLoginer 只在你自己的电脑上，处理你自己的账号。</p>
+        </div>
+
+        <div class="security-grid">
+          <article class="security-card reveal">
+            <span class="security-icon"><svg class="icon" aria-hidden="true"><use href="#i-monitor"/></svg></span>
+            <h3>本地落盘</h3>
+            <p>档案、日志、缓存都在程序目录；设置写入当前用户的注册表。没有云端副本。</p>
+          </article>
+          <article class="security-card reveal">
+            <span class="security-icon"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg></span>
+            <h3>主密码加密</h3>
+            <p>Argon2id 派生密钥，Fernet 加密账号密码；落盘的是 <code>ea$</code> 密文，不是明文。</p>
+          </article>
+          <article class="security-card reveal">
+            <span class="security-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span>
+            <h3>零遥测</h3>
+            <p>没有账号体系，不埋点、不统计、不上传日志。崩溃与诊断只写本地文件。</p>
+          </article>
+        </div>
+
+        <div class="data-route reveal" aria-label="数据流向示意">
+          <div class="route-node route-node--main">
+            <span class="route-dot"></span>
+            <small>只在这台电脑上</small>
+            <strong>你的电脑</strong>
+            <em>profile.json · 注册表 · 本地日志</em>
+          </div>
+          <div class="route-arrow">
+            <span>登录时临时解密</span>
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </div>
+          <div class="route-node">
+            <span class="route-dot route-dot--white"></span>
+            <small>本机应用</small>
+            <strong>希沃白板</strong>
+            <em>启动 · 填写 · 登录</em>
+          </div>
+          <div class="route-external">
+            <span class="route-line"></span>
+            <div>
+              <small>仅在检查更新 / 拉取公告时</small>
+              <strong>GitHub</strong>
+              <em>不携带账号、设备或使用信息</em>
+            </div>
+          </div>
+        </div>
+
+        <div class="security-foot">
+          <blockquote class="security-quote reveal">“我们不做账号体系。<br>因为登录工具，不需要认识你。”</blockquote>
+          <details class="security-details reveal">
+            <summary>关于主密码的安全边界 <svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+            <p>主密码保护的是被复制走的档案文件。同一 Windows 用户仍可通过 DPAPI 本机缓存自动解锁；它不是对抗已登录系统的安全边界。忘记主密码无法恢复，请自行备份或牢记。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section craft" id="craft">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker reveal"><span>05</span> 细节</p>
+            <h2 class="display-md reveal">讲台上的事，<br>交给细节。</h2>
+          </div>
+          <p class="section-head-note reveal">真正每天要用的工具，不该在关键时刻掉链子。于是我们把很多“万一”提前做了进去。</p>
+        </div>
+
+        <div class="bento">
+          <article class="bento-card bento-card--wide reveal">
+            <div class="bento-copy">
+              <p class="bento-label">随时叫停</p>
+              <h3>流程跑偏时，<br><span class="text-green">立即终止</span>。</h3>
+              <p>状态浮窗在登录过程中保持可见。点一下就能停止本次流程，不必等它超时，也不用去任务管理器里找进程。</p>
+            </div>
+            <div class="overlay-demo" aria-hidden="true">
+              <div class="overlay-demo-head"><span class="pulse-dot"></span> 正在登录 · 高等数学</div>
+              <div class="overlay-demo-line"><span>正在填写账号…</span><em>02:14</em></div>
+              <div class="overlay-demo-bar"><span></span></div>
+              <div class="overlay-demo-btn"><svg class="icon" aria-hidden="true"><use href="#i-stop"/></svg>立即终止</div>
+            </div>
+          </article>
+
+          <article class="bento-card reveal">
+            <p class="bento-label">隐私遮罩</p>
+            <h3>大屏旁边，也有遮挡。</h3>
+            <p>为账号区域盖上一层模糊或色块；默认关闭，需要时再打开。</p>
+            <div class="mask-demo" aria-hidden="true">
+              <div><span>账号</span><b>13800000001</b></div>
+              <div class="masked"><span>密码</span><b>••••••••••</b><em>已遮罩</em></div>
+            </div>
+          </article>
+
+          <article class="bento-card reveal">
+            <p class="bento-label">更新</p>
+            <h3>下载完，校验再安装。</h3>
+            <p>从 GitHub Releases 获取安装包并校验 SHA-256；直连失败时自动回退镜像。</p>
+            <div class="update-demo" aria-hidden="true">
+              <div class="update-demo-head"><span>EasiLoginer-Setup.exe</span><em>68%</em></div>
+              <div class="update-demo-bar"><span></span></div>
+              <p><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg> SHA-256 校验通过</p>
+            </div>
+          </article>
+
+          <article class="bento-card reveal">
+            <p class="bento-label">首次启动</p>
+            <h3>六步，从安装到上课。</h3>
+            <p>用户协议、外观、登录方式、希沃路径、系统集成，一次设置好；之后随时可以改。</p>
+            <div class="onboarding-demo" aria-hidden="true">
+              <span class="is-done"></span><span class="is-done"></span><span class="is-active"></span><span></span><span></span><span></span>
+              <em>03 / 06 · 登录方式</em>
+            </div>
+          </article>
+
+          <article class="bento-card reveal">
+            <p class="bento-label">外观</p>
+            <h3>你的教室，你的样子。</h3>
+            <p>亚克力、壁纸、纯色或渐变；模糊强度和玻璃不透明度都能调。</p>
+            <div class="theme-demo" aria-hidden="true">
+              <span class="swatch swatch--green"></span>
+              <span class="swatch swatch--ink"></span>
+              <span class="swatch swatch--cream"></span>
+              <span class="swatch swatch--violet"></span>
+              <span class="theme-glass">acrylic · 80%</span>
+            </div>
+          </article>
+
+          <article class="bento-card bento-card--full reveal">
+            <div class="bento-full-copy">
+              <p class="bento-label">数据退场</p>
+              <h3>太久没用，就让它自己清理。</h3>
+              <p>超过设定天数未启动会自动清空数据；<code>0</code> 关闭，最短 7 天。</p>
+            </div>
+            <div class="cleanup-demo" aria-hidden="true">
+              <span class="cleanup-number">30</span>
+              <span class="cleanup-unit">天<br><small>未启动后清理</small></span>
+              <span class="cleanup-toggle"><i></i></span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="download" id="download">
+      <div class="download-bg-word" aria-hidden="true">0.2.1</div>
+      <div class="container">
+        <div class="download-grid">
+          <div class="download-copy">
+            <p class="section-kicker section-kicker--dark reveal"><span>06</span> 下载</p>
+            <h2 class="display-md reveal">下一次上课，<br>少敲几个字。</h2>
+            <p class="lead reveal">安装版开箱即用，绿色版解压就走。两者都自带 .NET 运行时，不需要预装环境。</p>
+
+            <div class="download-version reveal">
+              <span class="status-dot status-dot--dark"></span>
+              最新稳定版 <strong>v<span data-release-version>0.2.1</span></strong>
+              <a data-release-link href="https://github.com/SurinChi/Easiloginer/releases/tag/v0.2.1" target="_blank" rel="noopener">更新日志 <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+            </div>
+
+            <div class="download-actions reveal">
+              <a class="btn btn-dark btn-lg" data-download="setup" href="https://github.com/SurinChi/Easiloginer/releases/download/v0.2.1/EasiLoginer-Setup-0.2.1.exe">
+                <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+                下载安装版
+                <span class="btn-note">exe</span>
+              </a>
+              <a class="btn btn-outline-dark btn-lg" data-download="portable" href="https://github.com/SurinChi/Easiloginer/releases/download/v0.2.1/EasiLoginer_0.2.1.zip">
+                <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+                绿色版 ZIP
+              </a>
+            </div>
+
+            <p class="download-req reveal">
+              <svg class="icon" aria-hidden="true"><use href="#i-windows"/></svg>
+              Windows 10 1809（x64）或更高版本 · 需要希沃白板 5 · 无需管理员权限
+            </p>
+          </div>
+
+          <div class="download-cards">
+            <article class="download-card reveal">
+              <div class="download-card-head">
+                <span class="tag tag--dark">推荐</span>
+                <span class="download-card-icon"><svg class="icon" aria-hidden="true"><use href="#i-monitor"/></svg></span>
+              </div>
+              <h3>安装版</h3>
+              <p>双击安装，默认装到 <code>%LOCALAPPDATA%\Programs\EasiLoginer</code>。桌面快捷方式可选，卸载时清理注册表。</p>
+              <ul>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>不需要管理员权限</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>应用内静默更新并重启</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>覆盖安装保留 <code>data\</code></li>
+              </ul>
+            </article>
+
+            <article class="download-card reveal">
+              <div class="download-card-head">
+                <span class="tag tag--dark tag--muted">便携</span>
+                <span class="download-card-icon"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></span>
+              </div>
+              <h3>绿色版</h3>
+              <p>解压到任意目录，运行 <code>EasiLoginer.exe</code> 即可。适合放在 U 盘，或不想留下安装记录的场景。</p>
+              <ul>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>所有文件都在一个文件夹里</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>备份 <code>data\</code> 即可迁移</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>卸载就是删除文件夹</li>
+              </ul>
+            </article>
+
+            <details class="silent-install reveal">
+              <summary>静默安装命令 <svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+              <div class="code-line">
+                <code id="silent-command" data-silent-command>EasiLoginer-Setup-0.2.1.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART</code>
+                <button type="button" class="copy-btn" data-copy-target="silent-command" aria-label="复制静默安装命令"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>复制</span></button>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <div class="first-run reveal">
+          <p class="first-run-title">第一次使用？</p>
+          <ol>
+            <li><span>01</span>双击安装包，跟着向导走</li>
+            <li><span>02</span>添加一条档案，填希沃账号</li>
+            <li><span>03</span>回到快捷登录，点一下上课</li>
+          </ol>
+        </div>
+
+        <p class="smartscreen reveal">
+          <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
+          发布包未做代码签名。Windows 提示“已保护你的电脑”时，点“更多信息 → 仍要运行”；开启 Smart App Control 的机器可能直接拦截。
+        </p>
+      </div>
+    </section>
+
+    <section class="section faq" id="faq">
+      <div class="container faq-layout">
+        <div class="faq-intro">
+          <p class="section-kicker reveal"><span>07</span> 答疑</p>
+          <h2 class="display-md reveal">还有一些<br>小问题。</h2>
+          <p class="reveal">没找到答案？去 <a href="https://github.com/SurinChi/Easiloginer/issues" target="_blank" rel="noopener">GitHub Issues</a> 提问，或者先翻翻完整的使用说明。</p>
+          <a class="text-link reveal" href="https://github.com/SurinChi/Easiloginer#readme" target="_blank" rel="noopener">阅读完整 README <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+        </div>
+
+        <div class="faq-list">
+          <details class="reveal">
+            <summary>点击运行登录没有任何反应？<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+            <p>确认希沃白板已安装，并在「设置」页检查「自定义路径」是否正确。日志在程序目录的 <code>data\logs\</code> 里。</p>
+          </details>
+          <details class="reveal">
+            <summary>四种登录方式，应该选哪个？<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+            <p>保持默认的「自动定位」最稳。如果希沃界面更新后失效，可临时切到「固定位置」；图像识别与令牌投递适合特定环境，按设置页提示使用。</p>
+          </details>
+          <details class="reveal">
+            <summary>图像识别为什么不可用？<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+            <p>它只支持 1920×1080@100% 与 3840×2160@200% 两种显示环境。其他分辨率或缩放比例会直接提示不支持。</p>
+          </details>
+          <details class="reveal">
+            <summary>令牌投递提示未修补？<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+            <p>先退出希沃白板，再执行 <code>EasiLoginer.exe patch --on</code>；需要写入安装目录的权限。撤销用 <code>patch --off</code>。</p>
+          </details>
+          <details class="reveal">
+            <summary>升级后数据还在吗？卸载会删除吗？<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+            <p>选择已存在的目录安装时，向导会提示「保留数据安装」，只替换程序文件，<code>data\</code> 保留。卸载会删除整个安装目录与注册表设置，包括档案；需要保留时请先备份。</p>
+          </details>
+          <details class="reveal">
+            <summary>会上传我的账号或使用数据吗？<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+            <p>不会。没有账号体系，没有遥测；只有检查更新、下载更新和拉取应用内公告时会访问 GitHub，且不携带账号、设备或使用信息。</p>
+          </details>
+          <details class="reveal">
+            <summary>支持 Windows 7 吗？<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+            <p>当前版本基于 .NET 10，要求 Windows 10 1809（x64）或更高版本，暂不支持 Windows 7。</p>
+          </details>
+          <details class="reveal">
+            <summary>安装时提示“已保护你的电脑”？<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+            <p>发布包未做代码签名。点「更多信息 → 仍要运行」即可；开启 Smart App Control 的机器可能直接拦截（<code>0x800711C7</code>），这属于系统策略。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="./" aria-label="EasiLoginer 首页">
+            <img class="brand-mark" src="assets/img/brand-mark.png" width="40" height="40" alt="">
+            <span class="brand-name">EasiLoginer</span>
+          </a>
+          <p>点一下，就上课。</p>
+          <a class="footer-mail" href="https://github.com/SurinChi/Easiloginer/issues" target="_blank" rel="noopener">反馈与建议 <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+        </div>
+
+        <div class="footer-cols">
+          <div>
+            <h4>产品</h4>
+            <a href="#features">功能</a>
+            <a href="#security">隐私</a>
+            <a href="#craft">细节</a>
+            <a href="#download">下载</a>
+          </div>
+          <div>
+            <h4>资源</h4>
+            <a href="https://github.com/SurinChi/Easiloginer" target="_blank" rel="noopener">GitHub 仓库</a>
+            <a href="https://github.com/SurinChi/Easiloginer/releases" target="_blank" rel="noopener">版本发布</a>
+            <a href="https://github.com/SurinChi/Easiloginer/issues" target="_blank" rel="noopener">问题反馈</a>
+            <a href="privacy.html">隐私说明</a>
+          </div>
+          <div>
+            <h4>关于</h4>
+            <a href="https://surinchi.github.io" target="_blank" rel="noopener">作者主页</a>
+            <a href="https://github.com/SurinChi/Easiloginer/blob/main/LICENSE" target="_blank" rel="noopener">GPLv3 许可</a>
+            <a href="https://github.com/SurinChi/Easiloginer/blob/main/NOTICE" target="_blank" rel="noopener">上游与来源</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 SurinChi · EasiLoginer 以 GPLv3 发布</p>
+        <p>与希沃（Seewo）官方无隶属关系。希沃白板是其权利人的商标。</p>
+        <p class="footer-build">COURSEWARE TOOL · BUILT FOR THE CLASSROOM</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" type="button" aria-label="回到顶部">
+    <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+  </button>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
