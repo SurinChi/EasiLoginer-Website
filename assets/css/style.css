@@ -114,7 +114,7 @@ ol {
 
 code {
   font-family: var(--font-mono);
-  font-size: 0.86em;
+  font-size: 0.92em;
   padding: 0.08em 0.38em;
   border: 1px solid var(--line);
   border-radius: 5px;
@@ -221,7 +221,7 @@ code {
   border-radius: 999px;
   background: transparent;
   color: var(--text);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 650;
   letter-spacing: 0.005em;
   line-height: 1;
@@ -295,13 +295,13 @@ code {
 .btn-sm {
   height: 38px;
   padding: 0 17px;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .btn-lg {
   height: 54px;
   padding: 0 27px;
-  font-size: 15px;
+  font-size: 16px;
 }
 
 .btn-note {
@@ -310,7 +310,7 @@ code {
   border-radius: 5px;
   background: rgba(255, 255, 255, 0.1);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 500;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -321,7 +321,7 @@ code {
   align-items: center;
   gap: 6px;
   color: var(--green);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
 }
 
@@ -392,7 +392,7 @@ code {
   border-radius: 4px;
   color: var(--muted);
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 10.5px;
   line-height: 1.5;
   letter-spacing: 0.12em;
 }
@@ -406,7 +406,7 @@ code {
 .site-nav > a {
   position: relative;
   color: var(--muted-strong);
-  font-size: 13.5px;
+  font-size: 14.5px;
   font-weight: 550;
   transition: color 0.2s;
 }
@@ -571,7 +571,7 @@ code {
   margin-bottom: 28px;
   color: var(--muted-strong);
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 11.5px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
@@ -613,10 +613,10 @@ h1 {
 }
 
 .hero-lede {
-  max-width: 530px;
+  max-width: 540px;
   margin-top: 30px;
   color: var(--muted-strong);
-  font-size: 17px;
+  font-size: 18px;
   line-height: 1.85;
 }
 
@@ -635,7 +635,7 @@ h1 {
   padding-top: 24px;
   border-top: 1px solid var(--line);
   color: var(--muted);
-  font-size: 12.5px;
+  font-size: 14px;
 }
 
 .hero-meta span {
@@ -647,7 +647,7 @@ h1 {
 .hero-meta strong {
   color: var(--text);
   font-family: var(--font-mono);
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
 }
 
@@ -656,8 +656,8 @@ h1 {
   align-items: center;
   gap: 8px;
   margin-top: 20px;
-  color: #77877b;
-  font-size: 11.5px;
+  color: #87988b;
+  font-size: 13px;
   letter-spacing: 0.04em;
 }
 
@@ -732,7 +732,7 @@ h1 {
   display: block;
   color: var(--muted);
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 10.5px;
   letter-spacing: 0.1em;
   line-height: 1.5;
   text-transform: uppercase;
@@ -740,7 +740,7 @@ h1 {
 
 .float-card strong {
   display: block;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 650;
   line-height: 1.5;
 }
@@ -791,7 +791,7 @@ h1 {
   margin-top: 20px;
   color: #809286;
   font-family: var(--font-mono);
-  font-size: 9.5px;
+  font-size: 11px;
   letter-spacing: 0.1em;
   text-align: right;
   text-transform: uppercase;
@@ -835,7 +835,7 @@ h1 {
   margin-bottom: 26px;
   color: var(--green);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11.5px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
 }
@@ -849,7 +849,7 @@ h1 {
   border: 1px solid rgba(78, 227, 131, 0.28);
   border-radius: 50%;
   color: var(--green);
-  font-size: 9px;
+  font-size: 10px;
 }
 
 .section-kicker--light {
@@ -875,7 +875,7 @@ h1 {
 
 .lead {
   color: var(--muted-strong);
-  font-size: 17px;
+  font-size: 18px;
   line-height: 1.9;
 }
 
@@ -888,10 +888,10 @@ h1 {
 }
 
 .section-head-note {
-  max-width: 370px;
+  max-width: 390px;
   padding-bottom: 8px;
   color: var(--muted);
-  font-size: 14px;
+  font-size: 15.5px;
   line-height: 1.9;
 }
 
@@ -950,7 +950,7 @@ html.js .reveal.is-visible {
   align-items: center;
   gap: 15px;
   color: var(--muted);
-  font-size: 13.5px;
+  font-size: 14.5px;
 }
 
 .principles .icon {
@@ -983,7 +983,7 @@ html.js .reveal.is-visible {
   margin-top: 18px;
   color: var(--muted);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11.5px;
   font-style: normal;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -1025,28 +1025,28 @@ html.js .reveal.is-visible {
 .step-list li > span {
   color: var(--green);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11.5px;
   letter-spacing: 0.12em;
   line-height: 2.2;
 }
 
 .step-list strong {
   display: block;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 650;
 }
 
 .step-list p {
   margin-top: 3px;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 14.5px;
   line-height: 1.7;
 }
 
 .inline-note {
   margin-top: 22px;
-  color: #748578;
-  font-size: 12px;
+  color: #87998c;
+  font-size: 13.5px;
 }
 
 .showcase-media {
@@ -1081,7 +1081,7 @@ html.js .reveal.is-visible {
   margin-top: 16px;
   color: #809286;
   font-family: var(--font-mono);
-  font-size: 9.5px;
+  font-size: 11px;
   letter-spacing: 0.1em;
   text-align: right;
   text-transform: uppercase;
@@ -1149,7 +1149,7 @@ html.js .reveal.is-visible {
 .method-index {
   color: #7f9184;
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.08em;
 }
 
@@ -1158,7 +1158,7 @@ html.js .reveal.is-visible {
 }
 
 .method-tab-text {
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 620;
   line-height: 1.4;
 }
@@ -1168,7 +1168,7 @@ html.js .reveal.is-visible {
   margin-top: 3px;
   color: #87998c;
   font-family: var(--font-mono);
-  font-size: 8.5px;
+  font-size: 10.5px;
   font-weight: 400;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1224,13 +1224,13 @@ html.js .reveal.is-visible {
 .tag {
   display: inline-flex;
   align-items: center;
-  height: 25px;
-  padding: 0 10px;
+  height: 27px;
+  padding: 0 11px;
   border: 1px solid var(--line);
   border-radius: 999px;
   color: var(--muted-strong);
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 10.5px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -1260,10 +1260,10 @@ html.js .reveal.is-visible {
 }
 
 .method-copy p {
-  max-width: 400px;
+  max-width: 420px;
   margin-top: 18px;
   color: var(--muted);
-  font-size: 14px;
+  font-size: 15.5px;
   line-height: 1.9;
 }
 
@@ -1278,9 +1278,9 @@ html.js .reveal.is-visible {
   padding: 5px 10px;
   border: 1px solid var(--line);
   border-radius: 6px;
-  color: #8e9e92;
+  color: #9aab9e;
   font-family: var(--font-mono);
-  font-size: 9.5px;
+  font-size: 11px;
 }
 
 .method-stage {
@@ -1310,7 +1310,7 @@ html.js .reveal.is-visible {
   bottom: 2px;
   color: #7d9083;
   font-family: var(--font-mono);
-  font-size: 8.5px;
+  font-size: 10px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
@@ -1361,9 +1361,9 @@ html.js .reveal.is-visible {
 
 .mock-chrome em {
   margin-left: 5px;
-  color: #8b978a;
+  color: #7f8c7c;
   font-family: var(--font-mono);
-  font-size: 7px;
+  font-size: 8.5px;
   font-style: normal;
   letter-spacing: 0.04em;
 }
@@ -1390,18 +1390,18 @@ html.js .reveal.is-visible {
   border: 1px solid #d4dbd0;
   border-radius: 7px;
   background: #fff;
-  font-size: 9px;
+  font-size: 10px;
 }
 
 .mock-field span {
-  color: #9aa596;
-  font-size: 8px;
+  color: #7f8c7c;
+  font-size: 9.5px;
 }
 
 .mock-field b {
   color: #3c4a3e;
   font-family: var(--font-mono);
-  font-size: 8.5px;
+  font-size: 10px;
   font-weight: 500;
   letter-spacing: 0.03em;
 }
@@ -1415,7 +1415,7 @@ html.js .reveal.is-visible {
   border-radius: 7px;
   background: #1a9a53;
   color: #fff;
-  font-size: 10px;
+  font-size: 11.5px;
   font-weight: 600;
   letter-spacing: 0.1em;
 }
@@ -1451,7 +1451,7 @@ html.js .reveal.is-visible {
   background: #1a9a53;
   color: #fff;
   font-family: var(--font-mono);
-  font-size: 6.5px;
+  font-size: 8px;
   letter-spacing: 0.08em;
 }
 
@@ -1496,7 +1496,7 @@ html.js .reveal.is-visible {
   background: #142019;
   color: #91e4ad;
   font-family: var(--font-mono);
-  font-size: 7px;
+  font-size: 8.5px;
   letter-spacing: 0.04em;
 }
 
@@ -1552,7 +1552,7 @@ html.js .reveal.is-visible {
   background: #142019;
   color: #91e4ad;
   font-family: var(--font-mono);
-  font-size: 7px;
+  font-size: 8.5px;
 }
 
 .token-pill {
@@ -1566,7 +1566,7 @@ html.js .reveal.is-visible {
   background: #0f2a1a;
   color: #8ff0ae;
   font-family: var(--font-mono);
-  font-size: 7.5px;
+  font-size: 9px;
   letter-spacing: 0.06em;
   transform: translate(-140%, -50%);
   animation: token-fly 3.6s var(--ease) infinite;
@@ -1589,15 +1589,16 @@ html.js .reveal.is-visible {
   background: #142019;
   color: #91e4ad;
   font-family: var(--font-mono);
-  font-size: 7px;
+  font-size: 8.5px;
 }
 
 .methods-note {
   margin-top: 28px;
   color: var(--muted);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.04em;
+  line-height: 1.8;
   text-align: center;
 }
 
@@ -1692,7 +1693,7 @@ html.js .reveal.is-visible {
 .security-card p {
   margin-top: 11px;
   color: var(--muted);
-  font-size: 13.5px;
+  font-size: 15px;
   line-height: 1.85;
 }
 
@@ -1746,9 +1747,9 @@ html.js .reveal.is-visible {
 
 .route-node small {
   display: block;
-  color: #7e9082;
+  color: #8a9c8e;
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 10.5px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
@@ -1766,7 +1767,7 @@ html.js .reveal.is-visible {
   margin-top: 5px;
   color: var(--muted);
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 12px;
   font-style: normal;
   line-height: 1.7;
 }
@@ -1776,9 +1777,9 @@ html.js .reveal.is-visible {
   flex-direction: column;
   align-items: center;
   gap: 7px;
-  color: #839586;
+  color: #8a9c8e;
   font-family: var(--font-mono);
-  font-size: 8.5px;
+  font-size: 10px;
   letter-spacing: 0.04em;
   white-space: nowrap;
 }
@@ -1806,21 +1807,21 @@ html.js .reveal.is-visible {
 
 .route-external small {
   display: block;
-  color: #7e9082;
+  color: #8a9c8e;
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 10.5px;
   letter-spacing: 0.03em;
 }
 
 .route-external strong {
   margin-right: 8px;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 620;
 }
 
 .route-external em {
-  color: #87998b;
-  font-size: 11.5px;
+  color: #94a697;
+  font-size: 12.5px;
   font-style: normal;
 }
 
@@ -1852,7 +1853,7 @@ html.js .reveal.is-visible {
   gap: 16px;
   padding: 18px 0;
   color: var(--muted-strong);
-  font-size: 13.5px;
+  font-size: 14.5px;
   cursor: pointer;
   list-style: none;
 }
@@ -1874,7 +1875,7 @@ html.js .reveal.is-visible {
 .security-details p {
   padding: 0 0 18px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 13.5px;
   line-height: 1.9;
 }
 
@@ -1932,7 +1933,7 @@ html.js .reveal.is-visible {
   margin-bottom: 18px;
   color: var(--green);
   font-family: var(--font-mono);
-  font-size: 8.5px;
+  font-size: 10.5px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
@@ -1946,10 +1947,10 @@ html.js .reveal.is-visible {
 }
 
 .bento-card p {
-  max-width: 390px;
+  max-width: 410px;
   margin-top: 12px;
   color: var(--muted);
-  font-size: 12.8px;
+  font-size: 14px;
   line-height: 1.85;
 }
 
@@ -1977,7 +1978,7 @@ html.js .reveal.is-visible {
   align-items: center;
   gap: 8px;
   color: #dcebdc;
-  font-size: 10.5px;
+  font-size: 12px;
 }
 
 .pulse-dot {
@@ -1993,9 +1994,9 @@ html.js .reveal.is-visible {
   display: flex;
   justify-content: space-between;
   margin-top: 14px;
-  color: #75877a;
+  color: #8a9c8e;
   font-family: var(--font-mono);
-  font-size: 7.5px;
+  font-size: 9.5px;
 }
 
 .overlay-demo-bar {
@@ -2026,7 +2027,7 @@ html.js .reveal.is-visible {
   border-radius: 7px;
   background: rgba(255, 255, 255, 0.05);
   color: #dbe7dc;
-  font-size: 9px;
+  font-size: 10.5px;
 }
 
 .overlay-demo-btn .icon {
@@ -2054,11 +2055,11 @@ html.js .reveal.is-visible {
   border-radius: 8px;
   background: rgba(0, 0, 0, 0.2);
   font-family: var(--font-mono);
-  font-size: 8px;
+  font-size: 9.5px;
 }
 
 .mask-demo span {
-  color: #68796c;
+  color: #7f9184;
 }
 
 .mask-demo b {
@@ -2078,7 +2079,7 @@ html.js .reveal.is-visible {
   border-radius: 3px;
   background: rgba(78, 227, 131, 0.12);
   color: var(--green);
-  font-size: 6.5px;
+  font-size: 8.5px;
   font-style: normal;
 }
 
@@ -2092,9 +2093,9 @@ html.js .reveal.is-visible {
 .update-demo-head {
   display: flex;
   justify-content: space-between;
-  color: #8fa094;
+  color: #9aac9e;
   font-family: var(--font-mono);
-  font-size: 8px;
+  font-size: 9.5px;
 }
 
 .update-demo-head em {
@@ -2123,9 +2124,9 @@ html.js .reveal.is-visible {
   align-items: center;
   gap: 6px;
   margin-top: 12px;
-  color: #8fa094;
+  color: #9aac9e;
   font-family: var(--font-mono);
-  font-size: 8px;
+  font-size: 9.5px;
 }
 
 .update-demo p .icon {
@@ -2163,9 +2164,9 @@ html.js .reveal.is-visible {
 
 .onboarding-demo em {
   margin-left: auto;
-  color: #6e8072;
+  color: #87998c;
   font-family: var(--font-mono);
-  font-size: 7.5px;
+  font-size: 9.5px;
   font-style: normal;
 }
 
@@ -2208,9 +2209,9 @@ html.js .reveal.is-visible {
   border: 1px solid var(--line);
   border-radius: 5px;
   background: rgba(255, 255, 255, 0.06);
-  color: #8fa094;
+  color: #9aac9e;
   font-family: var(--font-mono);
-  font-size: 7px;
+  font-size: 9px;
   backdrop-filter: blur(8px);
 }
 
@@ -2232,15 +2233,15 @@ html.js .reveal.is-visible {
 }
 
 .cleanup-unit {
-  color: #87988b;
-  font-size: 11px;
+  color: #9aac9e;
+  font-size: 12px;
   line-height: 1.35;
 }
 
 .cleanup-unit small {
-  color: #617266;
+  color: #7f9184;
   font-family: var(--font-mono);
-  font-size: 7px;
+  font-size: 9px;
 }
 
 .cleanup-toggle {
@@ -2346,7 +2347,7 @@ html.js .reveal.is-visible {
   margin-top: 28px;
   color: var(--ink-muted);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .download-version strong {
@@ -2390,7 +2391,7 @@ html.js .reveal.is-visible {
   gap: 8px;
   margin-top: 24px;
   color: #596d5e;
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.7;
 }
 
@@ -2451,7 +2452,7 @@ html.js .reveal.is-visible {
 .download-card p {
   margin-top: 8px;
   color: var(--ink-muted);
-  font-size: 12.5px;
+  font-size: 14px;
   line-height: 1.8;
 }
 
@@ -2474,12 +2475,12 @@ html.js .reveal.is-visible {
   align-items: center;
   gap: 7px;
   color: #405445;
-  font-size: 11.5px;
+  font-size: 13.5px;
 }
 
 .download-card li .icon {
-  width: 13px;
-  height: 13px;
+  width: 14px;
+  height: 14px;
   color: var(--green-deep);
 }
 
@@ -2496,7 +2497,7 @@ html.js .reveal.is-visible {
   padding: 14px 17px;
   color: #596b5d;
   font-family: var(--font-mono);
-  font-size: 9.5px;
+  font-size: 11px;
   cursor: pointer;
   list-style: none;
 }
@@ -2531,7 +2532,7 @@ html.js .reveal.is-visible {
   border-radius: 7px;
   background: rgba(10, 34, 18, 0.06);
   color: #284532;
-  font-size: 8.5px;
+  font-size: 10.5px;
   white-space: nowrap;
 }
 
@@ -2545,7 +2546,7 @@ html.js .reveal.is-visible {
   border-radius: 7px;
   background: rgba(255, 255, 255, 0.4);
   color: #405445;
-  font-size: 9px;
+  font-size: 11px;
   cursor: pointer;
 }
 
@@ -2578,7 +2579,7 @@ html.js .reveal.is-visible {
   flex: none;
   color: #6c7c6f;
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 10.5px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
@@ -2594,13 +2595,13 @@ html.js .reveal.is-visible {
   align-items: center;
   gap: 8px;
   color: #415544;
-  font-size: 11.5px;
+  font-size: 13.5px;
 }
 
 .first-run li span {
   color: var(--green-deep);
   font-family: var(--font-mono);
-  font-size: 8px;
+  font-size: 9.5px;
 }
 
 .smartscreen {
@@ -2612,13 +2613,13 @@ html.js .reveal.is-visible {
   max-width: 850px;
   margin-top: 30px;
   color: #596d5e;
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.8;
 }
 
 .smartscreen .icon {
-  width: 13px;
-  height: 13px;
+  width: 14px;
+  height: 14px;
   margin-top: 3px;
 }
 
@@ -2644,10 +2645,10 @@ html.js .reveal.is-visible {
 }
 
 .faq-intro > p {
-  max-width: 330px;
+  max-width: 350px;
   margin-top: 23px;
   color: var(--muted);
-  font-size: 13.5px;
+  font-size: 15px;
   line-height: 1.9;
 }
 
@@ -2676,7 +2677,7 @@ html.js .reveal.is-visible {
   gap: 24px;
   padding: 24px 0;
   color: var(--muted-strong);
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 560;
   cursor: pointer;
   list-style: none;
@@ -2708,10 +2709,10 @@ html.js .reveal.is-visible {
 }
 
 .faq-list details p {
-  max-width: 650px;
+  max-width: 680px;
   padding: 0 40px 24px 0;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 14.5px;
   line-height: 1.9;
 }
 
@@ -2740,7 +2741,7 @@ html.js .reveal.is-visible {
 .footer-brand p {
   margin-top: 17px;
   color: var(--muted);
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .footer-mail {
@@ -2749,7 +2750,7 @@ html.js .reveal.is-visible {
   gap: 4px;
   margin-top: 24px;
   color: var(--green);
-  font-size: 11px;
+  font-size: 12.5px;
 }
 
 .footer-mail .icon {
@@ -2765,9 +2766,9 @@ html.js .reveal.is-visible {
 
 .footer-cols h4 {
   margin-bottom: 15px;
-  color: #718276;
+  color: #87998c;
   font-family: var(--font-mono);
-  font-size: 8.5px;
+  font-size: 10.5px;
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -2778,7 +2779,7 @@ html.js .reveal.is-visible {
   width: fit-content;
   margin-top: 8px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 13px;
   transition: color 0.2s;
 }
 
@@ -2793,14 +2794,14 @@ html.js .reveal.is-visible {
   gap: 10px 30px;
   padding-top: 24px;
   border-top: 1px solid rgba(213, 255, 226, 0.08);
-  color: #7a8c7e;
+  color: #839587;
   font-family: var(--font-mono);
-  font-size: 8.5px;
+  font-size: 11px;
   letter-spacing: 0.02em;
 }
 
 .footer-build {
-  color: #66796b;
+  color: #748678;
   letter-spacing: 0.1em;
 }
 
@@ -2868,10 +2869,10 @@ html.js .reveal.is-visible {
 }
 
 .legal-head p {
-  max-width: 600px;
+  max-width: 620px;
   margin-top: 22px;
   color: var(--muted);
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.9;
 }
 
@@ -2880,9 +2881,9 @@ html.js .reveal.is-visible {
   flex-wrap: wrap;
   gap: 8px 24px;
   margin-top: 24px;
-  color: #7e9082;
+  color: #8a9c8e;
   font-family: var(--font-mono);
-  font-size: 9.5px;
+  font-size: 11px;
   letter-spacing: 0.05em;
 }
 
@@ -2905,7 +2906,7 @@ html.js .reveal.is-visible {
 .legal-body p,
 .legal-body li {
   color: var(--muted-strong);
-  font-size: 14px;
+  font-size: 15px;
   line-height: 2;
 }
 
@@ -2954,7 +2955,7 @@ html.js .reveal.is-visible {
 
 .legal-callout p {
   margin: 0;
-  font-size: 13px;
+  font-size: 14.5px;
 }
 
 .legal-back {
@@ -2963,7 +2964,7 @@ html.js .reveal.is-visible {
   gap: 7px;
   margin-top: 46px;
   color: var(--green);
-  font-size: 12px;
+  font-size: 13.5px;
 }
 
 .legal-back .icon {
@@ -2991,7 +2992,7 @@ html.js .reveal.is-visible {
 .error-code {
   color: var(--green);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.18em;
 }
 
@@ -3001,10 +3002,10 @@ html.js .reveal.is-visible {
 }
 
 .error-page p {
-  max-width: 450px;
+  max-width: 470px;
   margin-top: 24px;
   color: var(--muted);
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.9;
 }
 
@@ -3478,7 +3479,7 @@ html.js .reveal.is-visible {
 
   .eyebrow {
     margin-bottom: 22px;
-    font-size: 9px;
+    font-size: 10.5px;
     letter-spacing: 0.1em;
   }
 
@@ -3489,7 +3490,7 @@ html.js .reveal.is-visible {
 
   .hero-lede {
     margin-top: 24px;
-    font-size: 15px;
+    font-size: 16px;
     line-height: 1.85;
   }
 
@@ -3507,7 +3508,7 @@ html.js .reveal.is-visible {
   }
 
   .hero-meta strong {
-    font-size: 13px;
+    font-size: 15px;
   }
 
   .hero-visual {
@@ -3538,11 +3539,11 @@ html.js .reveal.is-visible {
   }
 
   .float-card small {
-    font-size: 7.5px;
+    font-size: 9.5px;
   }
 
   .float-card strong {
-    font-size: 11px;
+    font-size: 12.5px;
   }
 
   .float-card--subject {
@@ -3561,7 +3562,7 @@ html.js .reveal.is-visible {
 
   .visual-caption {
     margin-top: 12px;
-    font-size: 8px;
+    font-size: 10px;
   }
 
   .section {
@@ -3577,7 +3578,7 @@ html.js .reveal.is-visible {
   }
 
   .lead {
-    font-size: 15px;
+    font-size: 16px;
   }
 
   .manifesto-grid {
@@ -3586,7 +3587,7 @@ html.js .reveal.is-visible {
 
   .principles li {
     align-items: flex-start;
-    font-size: 12.5px;
+    font-size: 14px;
   }
 
   .principles .icon {
@@ -3627,11 +3628,11 @@ html.js .reveal.is-visible {
   }
 
   .method-tab-text {
-    font-size: 12.5px;
+    font-size: 14px;
   }
 
   .method-tab-text small {
-    font-size: 7.5px;
+    font-size: 9.5px;
   }
 
   .method-panel {
@@ -3645,7 +3646,7 @@ html.js .reveal.is-visible {
   }
 
   .method-copy p {
-    font-size: 13px;
+    font-size: 14.5px;
   }
 
   .method-stage {
@@ -3663,7 +3664,7 @@ html.js .reveal.is-visible {
   }
 
   .methods-note {
-    font-size: 9px;
+    font-size: 11px;
     line-height: 1.8;
   }
 
@@ -3688,7 +3689,7 @@ html.js .reveal.is-visible {
   }
 
   .security-card p {
-    font-size: 12.5px;
+    font-size: 14px;
   }
 
   .data-route {
@@ -3725,7 +3726,7 @@ html.js .reveal.is-visible {
   }
 
   .security-quote {
-    font-size: 25px;
+    font-size: 26px;
   }
 
   .bento {
@@ -3799,12 +3800,12 @@ html.js .reveal.is-visible {
 
   .faq-list summary {
     padding: 21px 0;
-    font-size: 14.5px;
+    font-size: 16px;
   }
 
   .faq-list details p {
     padding-right: 10px;
-    font-size: 12.5px;
+    font-size: 14px;
   }
 
   .footer-top {
@@ -3816,7 +3817,7 @@ html.js .reveal.is-visible {
   }
 
   .footer-cols a {
-    font-size: 11px;
+    font-size: 12.5px;
   }
 
   .footer-bottom {
@@ -3844,16 +3845,12 @@ html.js .reveal.is-visible {
 
   .legal-body p,
   .legal-body li {
-    font-size: 13px;
+    font-size: 14.5px;
   }
 }
 
-@media (max-width: 430px) {
+@media (max-width: 370px) {
   .hero-meta span:nth-child(2) {
-    display: none;
-  }
-
-  .method-tab-text small {
     display: none;
   }
 
