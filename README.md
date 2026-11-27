@@ -2,14 +2,14 @@
 
 EasiLoginer 的官方静态官网：**点一下，就上课。**
 
-这个仓库只放官网，不包含 EasiLoginer 客户端源码。客户端在 [SurinChi/Easiloginer](https://github.com/SurinChi/Easiloginer)。
+这个仓库只放官网，不包含 EasiLoginer 客户端源码。客户端在 [GitHub](https://github.com/SurinChi/Easiloginer) 和 [Gitee](https://gitee.com/surinchi/Easiloginer)。
 
 ## 技术
 
 - 纯 HTML / CSS / 原生 JavaScript，没有构建步骤，没有外部字体和 CDN
 - 深色讲台绿视觉，响应式布局，支持 `prefers-reduced-motion`
 - 首页、隐私说明、404
-- 下载版本号会通过 GitHub Releases API 自动更新；离线时回退到静态的 `0.2.1`
+- 下载版本号会同时查询 Gitee 与 GitHub Releases API，取版本更高者；同版本优先 Gitee。离线或接口失败时回退到静态的 `0.2.1`
 - GitHub Actions 自动部署到 GitHub Pages
 
 ## 本地预览
@@ -20,11 +20,11 @@ python -m http.server 4173
 
 然后打开 `http://127.0.0.1:4173/`。
 
-不要直接双击 `index.html`：GitHub API 请求和部分浏览器行为需要 HTTP 环境。
+不要直接双击 `index.html`：Gitee / GitHub API 请求和部分浏览器行为需要 HTTP 环境。
 
 ## 部署到 GitHub Pages
 
-本目录已经初始化 `main` 分支并完成首个提交，但**没有连接远程仓库**；可以直接在 VS Code 里发布，或按下面的步骤添加 remote。
+本目录已经在 `main` 分支上维护；如果换到新的远程仓库，按下面的步骤推送。
 
 1. 在 GitHub 新建公开仓库，推荐名称 **`EasiLoginer-Website`**。
 2. 用 VS Code 的源代码管理面板发布这个目录，或手动推送：
@@ -73,12 +73,14 @@ python -m http.server 4173
 
 ## 更新版本号
 
-`main.js` 会在页面加载后请求 GitHub 最新稳定版，自动更新：
+`main.js` 会在页面加载后同时请求 Gitee 与 GitHub 的最新稳定版，自动更新：
 
-- 页面上的 `v0.2.1`
+- 页面上的 `v0.2.1` 与下载区背景大字
 - 安装版 / 绿色版下载链接
 - 更新日志链接
 - 静默安装命令里的文件名
+
+选择规则：版本更高者优先；同版本时 Gitee 优先。Gitee 缺少绿色版 ZIP 时，绿色版按钮保持 GitHub 地址。
 
 静态写死的 `0.2.1` 只是首屏和离线回退。发版后如果希望静态内容也立即跟上，搜索下面这些位置并替换：
 
@@ -86,12 +88,20 @@ python -m http.server 4173
 - `og.png` 里的版本角标（如重新生成）
 - 下载链接 `EasiLoginer-Setup-0.2.1.exe` / `EasiLoginer_0.2.1.zip`
 
-下载地址使用 GitHub Releases 的固定标签：
+下载地址使用固定标签：
 
 ```text
+Gitee 安装版：
+https://gitee.com/surinchi/Easiloginer/releases/download/v0.2.1/EasiLoginer-Setup-0.2.1.exe
+
+GitHub 安装版：
 https://github.com/SurinChi/Easiloginer/releases/download/v0.2.1/EasiLoginer-Setup-0.2.1.exe
+
+GitHub 绿色版：
 https://github.com/SurinChi/Easiloginer/releases/download/v0.2.1/EasiLoginer_0.2.1.zip
 ```
+
+当前 Gitee 发行版只上传安装版；绿色版 ZIP 仍只放在 GitHub。
 
 ## 设计说明
 

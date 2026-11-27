@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>隐私说明 — EasiLoginer</title>
-  <meta name="description" content="EasiLoginer 隐私说明：哪些数据留在本机、主密码如何工作，以及应用什么时候会访问 GitHub。">
+  <meta name="description" content="EasiLoginer 隐私说明：哪些数据留在本机、主密码如何工作，以及应用什么时候会访问 Gitee 或 GitHub。">
   <meta name="theme-color" content="#07100b">
   <meta name="color-scheme" content="dark light">
   <meta name="author" content="SurinChi">
@@ -90,7 +90,7 @@
         <p>你的希沃账号和密码只保存在本机。EasiLoginer 不收集、不上传、不出售任何账号、设备或使用数据；也没有可以“登录”的服务器。</p>
 
         <div class="legal-callout">
-          <p><strong>没有账号体系，没有遥测。</strong>应用只在检查更新、下载更新和拉取应用内公告时访问 GitHub；这些请求不携带你的希沃账号、设备标识或使用信息。</p>
+          <p><strong>没有账号体系，没有遥测。</strong>应用只在检查更新、下载更新和拉取应用内公告时访问 Gitee / GitHub；这些请求不携带你的希沃账号、设备标识或使用信息。</p>
         </div>
 
         <h2>本机保存了什么</h2>
@@ -111,15 +111,15 @@
 
         <h2>什么时候会联网</h2>
         <ul>
-          <li><strong>检查更新</strong>：访问 GitHub Releases，比较版本号。可以在更新设置中调整检查行为。</li>
-          <li><strong>下载更新</strong>：从 GitHub Releases 或其镜像下载安装包，并校验 SHA-256。</li>
-          <li><strong>应用内公告</strong>：启动后最多每 6 小时向 GitHub 拉取一次公告文件；手动打开公告页时也会拉取。请求不携带账号、设备或使用信息。</li>
+          <li><strong>检查更新</strong>：国内优先访问 Gitee 发行版；Gitee 不可用或没有发布时回退 GitHub Releases。可以在更新设置中调整检查行为。</li>
+          <li><strong>下载更新</strong>：从 Gitee 或 GitHub Releases 下载安装包；GitHub 资产可走 ghfast / ghproxy 镜像，并在清单提供 SHA-256 时校验。</li>
+          <li><strong>应用内公告</strong>：启动后最多每 6 小时先向 Gitee raw 拉取公告文件，失败时回退 GitHub raw；手动打开公告页时也会拉取。请求不携带账号、设备或使用信息。</li>
         </ul>
         <p>除此之外，应用不会在后台联网。没有崩溃上报、行为分析、广告 SDK 或第三方统计。</p>
 
         <h2>第三方服务</h2>
-        <p>应用使用 GitHub 提供版本发布、安装包下载与公告文件托管。访问 GitHub 时，你的网络请求会受 <a href="https://docs.github.com/site-policy/privacy-policies/github-privacy-statement" target="_blank" rel="noopener">GitHub 隐私声明</a>约束。EasiLoginer 不接收这些请求的内容。</p>
-        <p>本官网是纯静态页面，不设置分析 Cookie。页面会通过 GitHub API 读取最新版本号；该请求由你的浏览器直接发往 GitHub。</p>
+        <p>应用使用 Gitee 与 GitHub 提供版本发布、安装包下载与公告文件托管。访问这些服务时，你的网络请求会受其各自的隐私政策约束。EasiLoginer 不接收这些请求的内容。</p>
+        <p>本官网是纯静态页面，不设置分析 Cookie。页面会通过 Gitee / GitHub API 读取最新版本号；该请求由你的浏览器直接发往对应服务。</p>
 
         <h2>你的控制权</h2>
         <ul>

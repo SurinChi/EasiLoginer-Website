@@ -316,6 +316,11 @@ code {
   text-transform: uppercase;
 }
 
+.btn-note--light {
+  background: rgba(10, 22, 14, 0.08);
+  color: #405445;
+}
+
 .text-link {
   display: inline-flex;
   align-items: center;
@@ -2355,6 +2360,16 @@ html.js .reveal.is-visible {
   font-weight: 600;
 }
 
+.download-source-note {
+  padding: 2px 7px;
+  border: 1px solid rgba(14, 159, 85, 0.2);
+  border-radius: 4px;
+  background: rgba(14, 159, 85, 0.07);
+  color: var(--green-deep);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
 .download-version a {
   display: inline-flex;
   align-items: center;
@@ -2383,6 +2398,24 @@ html.js .reveal.is-visible {
   flex-wrap: wrap;
   gap: 11px;
   margin-top: 28px;
+}
+
+.download-alt {
+  margin-top: 14px;
+  color: #596d5e;
+  font-size: 12.5px;
+  line-height: 1.8;
+}
+
+.download-alt a {
+  color: var(--green-deep);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.download-alt a:hover {
+  color: #08753c;
 }
 
 .download-req {

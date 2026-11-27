@@ -288,69 +288,136 @@
 
   /* ------------------------------------------------------------------------
      Keep the version and download links current.
-     Static values are the 0.2.1 release; the GitHub API upgrades them in place.
+     Gitee is queried first for domestic visitors; GitHub is both the fallback
+     and the source of the portable ZIP.
      ------------------------------------------------------------------------ */
 
-  const REPO_API = "https://api.github.com/repos/SurinChi/Easiloginer/releases/latest";
+  const GITEE_REPO = "surinchi/Easiloginer";
+  const GITHUB_REPO = "SurinChi/Easiloginer";
+  const GITEE_RELEASE_API = `https://gitee.com/api/v5/repos/${GITEE_REPO}/releases/latest`;
+  const GITHUB_RELEASE_API = `https://api.github.com/repos/${GITHUB_REPO}/releases/latest`;
+  const RELEASE_TIMEOUT = 4500;
+
+  async function fetchReleaseJson(url, headers) {
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), RELEASE_TIMEOUT);
+
+    try {
+      const response = await fetch(url, {
+        headers,
+        signal: controller.signal,
+        cache: "no-store",
+      });
+
+      if (response.status === 404) return null;
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      return await response.json();
+    } finally {
+      window.clearTimeout(timeout);
+    }
+  }
+
+  function normalizeRelease(source, data) {
+    if (!data || !data.tag_name) return null;
+
+    const tag = String(data.tag_name);
+    const version = tag.replace(/^v/i, "");
+    if (!/^\d+\.\d+\.\d+$/.test(version)) return null;
+
+    const assets = Array.isArray(data.assets) ? data.assets : [];
+    const setup = assets.find((asset) => /^EasiLoginer-Setup-.*\.exe$/i.test(String(asset.name || "")));
+    const portable = assets.find((asset) => /^EasiLoginer_.*\.zip$/i.test(String(asset.name || "")));
+
+    return {
+      source,
+      tag,
+      version,
+      setup: setup?.browser_download_url ? { url: setup.browser_download_url } : null,
+      portable: portable?.browser_download_url ? { url: portable.browser_download_url } : null,
+      releaseUrl:
+        source === "gitee"
+          ? `https://gitee.com/${GITEE_REPO}/releases/tag/${encodeURIComponent(tag)}`
+          : data.html_url || `https://github.com/${GITHUB_REPO}/releases/tag/${encodeURIComponent(tag)}`,
+    };
+  }
+
+  function compareVersions(a, b) {
+    const left = a.split(".").map(Number);
+    const right = b.split(".").map(Number);
+    for (let index = 0; index < 3; index += 1) {
+      if (left[index] !== right[index]) return left[index] - right[index];
+    }
+    return 0;
+  }
 
   async function refreshReleaseInfo() {
     if (!/^https?:$/.test(window.location.protocol)) return;
     if (!document.querySelector("[data-release-version], [data-download]")) return;
 
-    const controller = new AbortController();
-    const timeout = window.setTimeout(() => controller.abort(), 5000);
+    const [giteeResult, githubResult] = await Promise.allSettled([
+      fetchReleaseJson(GITEE_RELEASE_API, { Accept: "application/json" }).then((data) =>
+        normalizeRelease("gitee", data),
+      ),
+      fetchReleaseJson(GITHUB_RELEASE_API, { Accept: "application/vnd.github+json" }).then((data) =>
+        normalizeRelease("github", data),
+      ),
+    ]);
 
-    try {
-      const response = await fetch(REPO_API, {
-        headers: { Accept: "application/vnd.github+json" },
-        signal: controller.signal,
-        cache: "no-store",
-      });
+    const releases = [giteeResult, githubResult]
+      .filter((result) => result.status === "fulfilled" && result.value)
+      .map((result) => result.value);
 
-      if (!response.ok) return;
-      const release = await response.json();
-      const version = String(release.tag_name || "").replace(/^v/, "");
-      if (!/^\d+\.\d+\.\d+$/.test(version)) return;
+    if (releases.length === 0) return;
 
-      $$("[data-release-version]").forEach((element) => {
-        element.textContent = version;
-      });
+    // 版本更高者优先；同版本时 Gitee 优先，让国内用户先走国内线路。
+    releases.sort((a, b) => compareVersions(b.version, a.version) || (a.source === "gitee" ? -1 : 1));
 
-      $$("[data-download]").forEach((link) => {
-        const kind = link.dataset.download;
-        const asset = (release.assets || []).find((item) => {
-          const name = String(item.name || "");
-          if (kind === "setup") {
-            return /^EasiLoginer-Setup-.*\.exe$/i.test(name);
-          }
-          return /^EasiLoginer_.*\.zip$/i.test(name);
-        });
-        if (asset?.browser_download_url) link.href = asset.browser_download_url;
-      });
+    const chosen = releases[0];
+    const github = releases.find((release) => release.source === "github");
 
-      $$("[data-release-link]").forEach((link) => {
-        if (release.html_url) link.href = release.html_url;
-      });
+    $$("[data-release-version]").forEach((element) => {
+      element.textContent = chosen.version;
+    });
 
-      const silentCommand = $("[data-silent-command]");
-      if (silentCommand) {
-        silentCommand.textContent = `EasiLoginer-Setup-${version}.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART`;
+    const primarySetup = chosen.setup ?? github?.setup;
+    const primarySetupLink = $('[data-download="setup"]');
+    if (primarySetupLink && primarySetup) {
+      primarySetupLink.href = primarySetup.url;
+    }
+
+    const githubSetupLink = $('[data-download="setup-github"]');
+    if (githubSetupLink && github?.setup) {
+      githubSetupLink.href = github.setup.url;
+    }
+
+    const portableLink = $('[data-download="portable"]');
+    if (portableLink && github?.portable && compareVersions(github.version, chosen.version) === 0) {
+      portableLink.href = github.portable.url;
+    }
+
+    const sourceBadge = $("[data-download-badge]");
+    if (sourceBadge) {
+      sourceBadge.textContent = chosen.source === "gitee" ? "Gitee" : "GitHub";
+    }
+
+    $$("[data-release-link]").forEach((link) => {
+      link.href = chosen.releaseUrl;
+    });
+
+    const silentCommand = $("[data-silent-command]");
+    if (silentCommand) {
+      silentCommand.textContent = `EasiLoginer-Setup-${chosen.version}.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART`;
+    }
+
+    const structuredData = $('script[type="application/ld+json"]');
+    if (structuredData) {
+      try {
+        const data = JSON.parse(structuredData.textContent);
+        data.softwareVersion = chosen.version;
+        structuredData.textContent = JSON.stringify(data);
+      } catch {
+        /* Static structured data remains valid. */
       }
-
-      const structuredData = $('script[type="application/ld+json"]');
-      if (structuredData) {
-        try {
-          const data = JSON.parse(structuredData.textContent);
-          data.softwareVersion = version;
-          structuredData.textContent = JSON.stringify(data);
-        } catch {
-          /* Static structured data remains valid. */
-        }
-      }
-    } catch {
-      /* Offline or rate limited: keep the bundled 0.2.1 links. */
-    } finally {
-      window.clearTimeout(timeout);
     }
   }
 
