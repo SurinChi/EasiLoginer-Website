@@ -327,6 +327,7 @@
     const assets = Array.isArray(data.assets) ? data.assets : [];
     const setup = assets.find((asset) => /^EasiLoginer-Setup-.*\.exe$/i.test(String(asset.name || "")));
     const portable = assets.find((asset) => /^EasiLoginer_.*\.zip$/i.test(String(asset.name || "")));
+    const checksum = assets.find((asset) => /^SHA256SUMS.*\.txt$/i.test(String(asset.name || "")));
 
     return {
       source,
@@ -334,6 +335,7 @@
       version,
       setup: setup?.browser_download_url ? { url: setup.browser_download_url } : null,
       portable: portable?.browser_download_url ? { url: portable.browser_download_url } : null,
+      checksum: checksum?.browser_download_url ? { url: checksum.browser_download_url } : null,
       releaseUrl:
         source === "gitee"
           ? `https://gitee.com/${GITEE_REPO}/releases/tag/${encodeURIComponent(tag)}`
@@ -398,6 +400,14 @@
     const sourceBadge = $("[data-download-badge]");
     if (sourceBadge) {
       sourceBadge.textContent = chosen.source === "gitee" ? "Gitee" : "GitHub";
+    }
+
+    const checksum = chosen.checksum ?? github?.checksum;
+    const checksumLink = $("[data-checksum-link]");
+    const checksumWrap = $("[data-checksum-wrap]");
+    if (checksumLink && checksumWrap && checksum) {
+      checksumLink.href = checksum.url;
+      checksumWrap.hidden = false;
     }
 
     $$("[data-release-link]").forEach((link) => {
